@@ -8,6 +8,8 @@ FAILS on things that must never ship:
   - JSON-LD blocks that contain a raw "</" (unescaped data can close the script tag)
   - SQL built by interpolating request data into a query string
   - missing security headers, or a CSP that allows unsafe-eval
+  - a headers file that repeats a path rule (Cloudflare Pages can keep only one rule for the same
+    path, so a second "/*" rule silently drops every security header in the first)
   - a public page without a link to the privacy policy
   - a sitemap that lists a page marked noindex (search consoles flag the contradiction)
   - a page that loads a fingerprinted asset (app.js?v=<hash>) with an old hash, or pages that
@@ -139,6 +141,17 @@ def hard_checks(cfg):
             (oks if h in hdr else fails).append(f"Security header {h} {'is set' if h in hdr else 'is missing'}")
         if "'unsafe-eval'" in hdr:
             fails.append("The content security policy allows 'unsafe-eval'")
+        for f in cfg["headers_files"]:
+            if not (ROOT / f).exists():
+                continue
+            paths = [l.strip() for l in read(ROOT / f).split("\n")
+                     if l.strip() and not l[:1].isspace() and not l.lstrip().startswith("#")]
+            dupes = sorted({x for x in paths if paths.count(x) > 1})
+            if dupes:
+                fails.append(f"{f} repeats the rule for {', '.join(dupes)}. Put every header for a path under one rule: "
+                             "a repeated rule can replace the first and drop its security headers")
+            else:
+                oks.append(f"{f} has one rule per path")
 
     gi = ROOT / ".gitignore"
     needed = [".env", ".dev.vars", "*.pem", "*.key"]

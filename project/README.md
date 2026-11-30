@@ -8,9 +8,9 @@ The platform went from a static launch site to a full learning and careers platf
 |---|---|
 | Epics | 14 |
 | Features | 25 |
-| User stories | 80 |
-| Sub-tasks | 231 |
-| Bugs found and fixed | 45 |
+| User stories | 84 |
+| Sub-tasks | 250 |
+| Bugs found and fixed | 49 |
 | Automated checks passing before release | 1,298 |
 
 ## Files
@@ -49,6 +49,10 @@ Each story has acceptance criteria written as checks, so "done" means the criter
 | Nov 15 | Release gate goes live with a time-boxed single approver exception, replaced team photo served under new file names | E04 |
 | Nov 18 | Skill gains a post-deploy health check with one-command rollback and a cost and catch log, from reader feedback | E14 |
 | Nov 20 | Fonts served from the site itself, honest speed and error numbers from visitors, old CMS addresses redirected, release gate stops only for failed tests and logs every other skipped step | E04, E13 |
+| Nov 25 | Security headers restored on public pages after a repeated header rule dropped them | E04 |
+| Nov 26 | Posts publish on time from the host's own cron with a visit safety net, admins emailed when a share is turned down | E09 |
+| Nov 28 | New courses added in the admin go live with a page and sitemap entry without a rebuild, grouped admin sections, staff how-to guides by role with a coverage check | E06, E09 |
+| Nov 29 | Moving logo link named by its hidden text (WCAG 2.5.3), announcement bar and sign in panel named as regions | E02 |
 
 ## How the work was run
 

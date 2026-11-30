@@ -1,6 +1,6 @@
 # Backlog
 
-14 epics, 25 features, 80 user stories, 231 sub-tasks and 45 bugs. All items are **Done**.
+14 epics, 25 features, 84 user stories, 250 sub-tasks and 49 bugs. All items are **Done**.
 Bugs are listed under the story where they were found and in full in [BUGS.md](BUGS.md).
 
 ## Epics
@@ -8,14 +8,14 @@ Bugs are listed under the story where they were found and in full in [BUGS.md](B
 | Epic | Goal | Features | Stories | Bugs | Delivered |
 |---|---|---|---|---|---|
 | [E01 Launch site](#e01-launch-site) | Ship a fast, credible public site so visitors can find courses and register interest. | 2 | 5 | 2 | Nov 5 to 6 |
-| [E02 Brand and design system](#e02-brand-and-design-system) | A consistent, accessible visual identity across site, portal and email. | 2 | 7 | 3 | Nov 6 to 14 |
+| [E02 Brand and design system](#e02-brand-and-design-system) | A consistent, accessible visual identity across site, portal and email. | 2 | 7 | 4 | Nov 6 to 29 |
 | [E03 SEO and AI-engine readiness](#e03-seo-and-ai-engine-readiness) | Be found and cited by search engines and AI assistants. | 2 | 7 | 2 | Nov 6 to 12 |
-| [E04 Hosting, CI and deploys](#e04-hosting-ci-and-deploys) | Free, reliable hosting with controlled, countable releases. | 3 | 8 | 5 | Nov 6 to 20 |
+| [E04 Hosting, CI and deploys](#e04-hosting-ci-and-deploys) | Free, reliable hosting with controlled, countable releases. | 3 | 8 | 6 | Nov 6 to 25 |
 | [E05 Accounts and access](#e05-accounts-and-access) | Safe sign in with the right access for every role. | 2 | 9 | 7 | Nov 6 to 12 |
-| [E06 Learning platform](#e06-learning-platform) | Everything a learner and instructor need to run a live course. | 2 | 5 | 3 | Nov 6 to 10 |
+| [E06 Learning platform](#e06-learning-platform) | Everything a learner and instructor need to run a live course. | 2 | 7 | 3 | Nov 6 to 28 |
 | [E07 Commerce](#e07-commerce) | Take payment safely and fairly, in the buyer's currency. | 2 | 4 | 3 | Nov 6 to 11 |
 | [E08 Careers marketplace](#e08-careers-marketplace) | Connect learners and employers with real Canadian AI and tech jobs. | 2 | 4 | 2 | Nov 7 to 10 |
-| [E09 Support and engagement](#e09-support-and-engagement) | Help visitors fast and keep them coming back. | 2 | 14 | 6 | Nov 7 to 14 |
+| [E09 Support and engagement](#e09-support-and-engagement) | Help visitors fast and keep them coming back. | 2 | 16 | 8 | Nov 7 to 28 |
 | [E10 Privacy and compliance](#e10-privacy-and-compliance) | Collect only what we need, keep it only as long as stated, and prove it. | 2 | 5 | 1 | Nov 10 to 14 |
 | [E11 Quality engineering](#e11-quality-engineering) | Know the product works before anyone else finds out it doesn't. | 1 | 3 | 4 | Nov 6 to 13 |
 | [E12 Security](#e12-security) | Find and fix weaknesses before attackers do. | 1 | 2 | 3 | Nov 6 to 11 |
@@ -116,7 +116,7 @@ As a university partner, I want an enquiry page so that I can start a partnershi
 ## E02 Brand and design system
 
 **Goal:** A consistent, accessible visual identity across site, portal and email.  
-**Delivered:** Nov 6 to 14
+**Delivered:** Nov 6 to 29
 
 ### F02.1 Design tokens and identity
 
@@ -241,6 +241,10 @@ As a visitor, I want the header logo to show its tagline variations without dist
 - [x] S070-T3 Font loading guard
 - [x] S070-T4 One round, then stop
 
+**Bugs found**
+
+- B49 (Medium, Accessibility): Moving logo link's name did not match its visible words
+
 ## E03 SEO and AI-engine readiness
 
 **Goal:** Be found and cited by search engines and AI assistants.  
@@ -364,7 +368,7 @@ As a Canadian visitor, I want the site marked for my locale so that search shows
 ## E04 Hosting, CI and deploys
 
 **Goal:** Free, reliable hosting with controlled, countable releases.  
-**Delivered:** Nov 6 to 20
+**Delivered:** Nov 6 to 25
 
 ### F04.1 Platform migration
 
@@ -389,6 +393,7 @@ As the product owner, I want the site and API on one free platform so that hosti
 - B09 (High, Operational): Sign in showed 'Database not connected' after first deploy
 - B12 (High, Security): Portal pages lost their security headers
 - B31 (Low, Operational): Hosting setup started on the wrong product (Workers instead of Pages)
+- B46 (High, Security): Public pages lost their security headers again
 
 #### S017  ·  Done  ·  Nov 10
 
@@ -690,7 +695,7 @@ As an admin, I want an email alert on every change to staff access and every MFA
 ## E06 Learning platform
 
 **Goal:** Everything a learner and instructor need to run a live course.  
-**Delivered:** Nov 6 to 10
+**Delivered:** Nov 6 to 28
 
 ### F06.1 Learner experience
 
@@ -783,6 +788,44 @@ As the product owner, I want recordings stored in free object storage so that vi
 
 - [x] S030-T1 Upload and playback via the API
 - [x] S030-T2 Lifecycle deletion
+
+#### S081  ·  Done  ·  Nov 28
+
+As an admin, I want to add a course from the admin with every field its page needs, so that the new course has a public page, a catalogue card and a sitemap entry straight away, without a code change or a deploy.
+
+**Acceptance criteria**
+
+- [x] An Add a course page covers basics, outcomes, audience, curriculum, schedule, price and teaching, with the same payment rules as editing
+- [x] A published course gets its public page at once, drawn from the same template as built pages
+- [x] A built page wins when a course address exists in both
+- [x] The course shows a card on the catalogue page
+- [x] A sitemap generated on request lists published courses and is named in robots.txt
+- [x] Pages drawn by the server carry the same security headers as static pages
+
+**Sub-tasks**
+
+- [x] S081-T1 Add a course page and API route
+- [x] S081-T2 Server-drawn course page from the shared template on a static 404
+- [x] S081-T3 Catalogue card from the API
+- [x] S081-T4 Courses sitemap on request, listed in robots.txt
+- [x] S081-T5 Security headers copied onto server-drawn pages
+
+#### S082  ·  Done  ·  Nov 28
+
+As an admin, I want the admin sections grouped by area, so that I can find the one I need quickly on a laptop or a phone.
+
+**Acceptance criteria**
+
+- [x] Sections sit in six groups (overview, learning, people, jobs, content, money and safety)
+- [x] A sidebar on desktop; a group picker plus a row of that group's sections on phones
+- [x] Messages that close on a timer pause while hovered or focused
+
+**Sub-tasks**
+
+- [x] S082-T1 Group model for admin sections
+- [x] S082-T2 Desktop sidebar
+- [x] S082-T3 Phone group picker and section row
+- [x] S082-T4 Toasts pause on hover and focus
 
 ## E07 Commerce
 
@@ -945,7 +988,7 @@ As an employer, I want Easy Apply and an applicant tracker so that I can manage 
 ## E09 Support and engagement
 
 **Goal:** Help visitors fast and keep them coming back.  
-**Delivered:** Nov 7 to 14
+**Delivered:** Nov 7 to 28
 
 ### F09.1 Help and support
 
@@ -1018,6 +1061,26 @@ As a visitor, I want to know when a person can join the chat so that I am never 
 - [x] S067-T3 After-hours prompt and reply rewrite
 - [x] S067-T4 Dev-only test hour and tests
 
+#### S083  ·  Done  ·  Nov 28
+
+As a staff member, I want the help assistant to give me how-to guides for my role, so that I know where to go and what to press without asking a colleague.
+
+**Acceptance criteria**
+
+- [x] Each guide says where to go (tab, then section, then button), the steps and who it is for
+- [x] Customer service sees support guides, managers see management guides, owners see every guide
+- [x] Guides live in one data file and the build publishes them as a readable document
+- [x] A quick tier check fails when an admin or course studio section has no guide
+- [x] The project's agent instructions require the guide in the same change as the screen
+
+**Sub-tasks**
+
+- [x] S083-T1 Guides data file with an audience per guide
+- [x] S083-T2 Role-filtered guides in the help assistant
+- [x] S083-T3 Generated staff guide document
+- [x] S083-T4 Coverage check in the quick tier
+- [x] S083-T5 Project rule for agents
+
 ### F09.2 Content
 
 #### S041  ·  Done  ·  Nov 11
@@ -1087,6 +1150,10 @@ As the product owner, I want approved posts to go live at 9:00 local time on the
 
 - [x] S059-T1 Early-start workflow that waits for the local target time
 - [x] S059-T2 Two schedules for standard and daylight time
+
+**Bugs found**
+
+- B47 (Medium, Operational): A scheduled post was skipped when the CI scheduler did not run
 
 #### S060  ·  Done  ·  Nov 11
 
@@ -1203,6 +1270,31 @@ As the product owner, I want to see readers, finishes and traffic sources for ea
 **Bugs found**
 
 - B40 (Low, UI): Blog analytics did not fit a phone
+
+#### S084  ·  Done  ·  Nov 26
+
+As the product owner, I want approved posts to publish on time even when the CI scheduler skips a run, and to hear when a share is turned down, so that a post never silently misses its slot.
+
+**Acceptance criteria**
+
+- [x] The host's own cron runs the publishing job, with the CI schedules kept as a backup
+- [x] The job reads the local weekday and hour itself and acts only in the publishing slot, in standard and daylight time
+- [x] One cron trigger only, inside the account-wide free plan limit
+- [x] Any site visit publishes an overdue approved post in the background, at most every 2 minutes, without slowing the page
+- [x] A post can never be published twice
+- [x] Admins get an email with the platform's reason and a retry link when a share fails
+
+**Sub-tasks**
+
+- [x] S084-T1 Scheduler worker with one cron trigger
+- [x] S084-T2 Local weekday and hour check in code
+- [x] S084-T3 Visit safety net
+- [x] S084-T4 Failed share email to admins
+- [x] S084-T5 Scheduling notes in the docs
+
+**Bugs found**
+
+- B48 (Low, Operational): Scheduled job ran on the wrong weekdays
 
 ## E10 Privacy and compliance
 

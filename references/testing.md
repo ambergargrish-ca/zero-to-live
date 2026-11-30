@@ -68,6 +68,7 @@ A good full tier for a site with accounts and payments:
 - **Link checks know your server routes.** A link to a path served by a server function (`/blog`) has no static file. Accept a link when a static file or a function route serves it, or the checker fails on valid links and people learn to ignore it.
 - **Widgets that float on purpose.** Turn off elements that float over content by design (a chat greeting) in layout and overlap checks, for example by setting their once-per-visit flag in an init script, and test their timing and behaviour in their own suite.
 - **Test the refusal, not just the success.** For every privileged action, assert that the wrong role, a signed-out user and another user's object all get 401, 403 or 404.
+- **Docs that must follow the code get a check.** When staff how-to guides (or an in-app help assistant) must cover every admin screen, keep the guides in one data file with an audience per guide (support, manager, admin) and steps that say where to go (tab, then section, then button). A quick tier check reads the list of admin tabs from the code and fails when one has no guide, or a guide has no steps or audience. Generate the readable guide document from the same file in the build, and write the rule in the project's agent instructions so the guide lands in the same change as the screen.
 - **Test bindings for local only.** Flags such as `LIMITS_OFF_FOR_TESTS` must be read only when `DEV_MODE` is set. Add a test that they are ignored without it.
 
 ## UAT

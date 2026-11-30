@@ -1096,3 +1096,82 @@ Feature: F04.3 Change management. Delivered Nov 20.",Done,Medium,zero-to-live E0
 368,366,Sub-task,S080-T2 Released with exceptions issue,,Done,Medium,zero-to-live E04
 369,366,Sub-task,S080-T3 Paths that need no pull request,,Done,Medium,zero-to-live E04
 370,366,Sub-task,S080-T4 Change management policy update,,Done,Medium,zero-to-live E04
+371,111,Story,S081 New courses added in the admin go live without a rebuild,"As an admin, I want to add a course from the admin with every field its page needs, so that the new course has a public page, a catalogue card and a sitemap entry straight away, without a code change or a deploy.
+
+Acceptance criteria:
+- An Add a course page covers basics, outcomes, audience, curriculum, schedule, price and teaching, with the same payment rules as editing
+- A published course gets its public page at once, drawn from the same template as built pages
+- A built page wins when a course address exists in both
+- The course shows a card on the catalogue page
+- A sitemap generated on request lists published courses and is named in robots.txt
+- Pages drawn by the server carry the same security headers as static pages
+
+Feature: F06.2 Instructor and admin tools. Delivered Nov 28.",Done,Medium,zero-to-live E06 F06.2
+372,371,Sub-task,S081-T1 Add a course page and API route,,Done,Medium,zero-to-live E06
+373,371,Sub-task,S081-T2 Server-drawn course page from the shared template on a static 404,,Done,Medium,zero-to-live E06
+374,371,Sub-task,S081-T3 Catalogue card from the API,,Done,Medium,zero-to-live E06
+375,371,Sub-task,"S081-T4 Courses sitemap on request, listed in robots.txt",,Done,Medium,zero-to-live E06
+376,371,Sub-task,S081-T5 Security headers copied onto server-drawn pages,,Done,Medium,zero-to-live E06
+377,111,Story,S082 Admin sections grouped so each is easy to find,"As an admin, I want the admin sections grouped by area, so that I can find the one I need quickly on a laptop or a phone.
+
+Acceptance criteria:
+- Sections sit in six groups (overview, learning, people, jobs, content, money and safety)
+- A sidebar on desktop; a group picker plus a row of that group's sections on phones
+- Messages that close on a timer pause while hovered or focused
+
+Feature: F06.2 Instructor and admin tools. Delivered Nov 28.",Done,Medium,zero-to-live E06 F06.2
+378,377,Sub-task,S082-T1 Group model for admin sections,,Done,Medium,zero-to-live E06
+379,377,Sub-task,S082-T2 Desktop sidebar,,Done,Medium,zero-to-live E06
+380,377,Sub-task,S082-T3 Phone group picker and section row,,Done,Medium,zero-to-live E06
+381,377,Sub-task,S082-T4 Toasts pause on hover and focus,,Done,Medium,zero-to-live E06
+382,169,Story,S083 Staff get how-to guides for their role from the help assistant,"As a staff member, I want the help assistant to give me how-to guides for my role, so that I know where to go and what to press without asking a colleague.
+
+Acceptance criteria:
+- Each guide says where to go (tab, then section, then button), the steps and who it is for
+- Customer service sees support guides, managers see management guides, owners see every guide
+- Guides live in one data file and the build publishes them as a readable document
+- A quick tier check fails when an admin or course studio section has no guide
+- The project's agent instructions require the guide in the same change as the screen
+
+Feature: F09.1 Help and support. Delivered Nov 28.",Done,Medium,zero-to-live E09 F09.1
+383,382,Sub-task,S083-T1 Guides data file with an audience per guide,,Done,Medium,zero-to-live E09
+384,382,Sub-task,S083-T2 Role-filtered guides in the help assistant,,Done,Medium,zero-to-live E09
+385,382,Sub-task,S083-T3 Generated staff guide document,,Done,Medium,zero-to-live E09
+386,382,Sub-task,S083-T4 Coverage check in the quick tier,,Done,Medium,zero-to-live E09
+387,382,Sub-task,S083-T5 Project rule for agents,,Done,Medium,zero-to-live E09
+388,169,Story,S084 Posts publish on time even when the CI scheduler skips a run,"As the product owner, I want approved posts to publish on time even when the CI scheduler skips a run, and to hear when a share is turned down, so that a post never silently misses its slot.
+
+Acceptance criteria:
+- The host's own cron runs the publishing job, with the CI schedules kept as a backup
+- The job reads the local weekday and hour itself and acts only in the publishing slot, in standard and daylight time
+- One cron trigger only, inside the account-wide free plan limit
+- Any site visit publishes an overdue approved post in the background, at most every 2 minutes, without slowing the page
+- A post can never be published twice
+- Admins get an email with the platform's reason and a retry link when a share fails
+
+Feature: F09.2 Content. Delivered Nov 26.",Done,Medium,zero-to-live E09 F09.2
+389,388,Sub-task,S084-T1 Scheduler worker with one cron trigger,,Done,Medium,zero-to-live E09
+390,388,Sub-task,S084-T2 Local weekday and hour check in code,,Done,Medium,zero-to-live E09
+391,388,Sub-task,S084-T3 Visit safety net,,Done,Medium,zero-to-live E09
+392,388,Sub-task,S084-T4 Failed share email to admins,,Done,Medium,zero-to-live E09
+393,388,Sub-task,S084-T5 Scheduling notes in the docs,,Done,Medium,zero-to-live E09
+394,62,Bug,B46 Public pages lost their security headers again,"Found by: Header check (Nov 25)
+Story: S016
+Root cause: A second site-wide ""/*"" header rule, added later for Link and Vary headers, replaced the first one, so public pages stopped sending HSTS, the CSP, X-Frame-Options and the other security headers. The compliance check only looked for header names anywhere in the file, so it passed
+Fix: Link and Vary joined the one ""/*"" rule; the header generator refuses to write a repeated path; dev builds add their noindex header inside the existing rule
+Prevention: Compliance check fails on a repeated header rule path; the post-deploy check reads headers from live responses",Done,High,zero-to-live E04 security
+395,169,Bug,B47 A scheduled post was skipped when the CI scheduler did not run,"Found by: Product owner review (Nov 26)
+Story: S059
+Root cause: Publishing depended on a single CI schedule, which is best effort and skipped the 9:00 run entirely, so the approved post never went live or out to social
+Fix: Publishing moved to the host's own cron, with a visit safety net and the CI schedules kept as backups
+Prevention: Deploy guide: never rely on one scheduler for exact-time jobs; make processing idempotent so every trigger can run safely",Done,Medium,zero-to-live E09 operational
+396,169,Bug,B48 Scheduled job ran on the wrong weekdays,"Found by: Product owner review (Nov 26)
+Story: S084
+Root cause: The cron line used weekday numbers, but the host counts Sunday as 1, so the Tuesday and Thursday job was set for Monday and Wednesday; the dashboard still showed Monday after switching to day names
+Fix: The trigger fires daily at both possible UTC hours and the job checks the local weekday and hour itself
+Prevention: Deploy guide: let the code decide the day and hour, not the cron line",Done,Low,zero-to-live E09 operational
+397,22,Bug,B49 Moving logo link's name did not match its visible words,"Found by: Test run (Nov 29)
+Story: S070
+Root cause: The header link was named with aria-label while its visible words cycled through tagline phrases, so the name and the text on screen differed on every page (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch, serious); the announcement bar and sign in panel also sat outside any landmark
+Fix: The name is visually hidden text inside the link and aria-label is removed; the announcement bar and sign in panel are named regions; axe passes on every page
+Prevention: Accessibility checklist: name changing links with hidden text, not aria-label; name bars outside landmarks as regions",Done,Medium,zero-to-live E02 accessibility

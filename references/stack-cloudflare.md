@@ -64,6 +64,14 @@ Locally, `wrangler pages dev dist --d1 DB --r2 FILES --binding DEV_MODE=1` gives
 
 Generate it from one source of truth in the build so headers never drift. See `templates/_headers` for a starting point: strict CSP without `unsafe-eval` or inline scripts, HSTS, `nosniff`, strict referrer policy, permissions policy, `frame-ancestors 'none'`. Add `X-Robots-Tag: noindex` for `https://:project.pages.dev/*` so preview URLs stay out of search.
 
+**One rule per path.** Write each path line (`/*`, `/app/*`) once and put every header for it under that one rule. In the case study a second `/*` rule, added later for `Link` and `Vary` headers, replaced the first one, and public pages silently stopped sending HSTS, the CSP and `X-Frame-Options`. It had already happened once with a repeated `/app/*` rule. A check that the header names appear somewhere in the file passes either way, so:
+
+- Have the generator merge extra headers into the existing rule and refuse to write a repeated path (`assert` on duplicates). `scripts/compliance_check.py` fails on a repeated path.
+- Anything that appends to `dist/_headers` in a build step (a noindex header on dev builds, say) adds its line inside the existing rule, never a new rule for the same path. See the dev build snippet in `deploys.md`.
+- Confirm on the live site, not in the file: `scripts/post_deploy_check.py` checks the response headers of key pages after every deploy.
+
+**Functions do not get `_headers`.** Headers from `_headers` apply to static files only. A page a Function draws itself (a record added in an admin screen, served when the static lookup is a 404) gets none of them, so set the security headers on that response too. A simple way that never drifts: copy `Content-Security-Policy`, `Strict-Transport-Security` and `X-Frame-Options` from the static 404 response that `next()` returned.
+
 ## `_routes.json`
 
 Without it, every request (images, CSS) invokes your Function. `scripts/make_routes.py` writes:

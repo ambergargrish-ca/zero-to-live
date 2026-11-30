@@ -1,22 +1,22 @@
 # Bug log
 
-45 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
+49 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
 
 ## Summary
 
 | Severity | Count |
 |---|---|
-| High | 5 |
-| Medium | 21 |
-| Low | 19 |
+| High | 6 |
+| Medium | 23 |
+| Low | 20 |
 
 | Type | Count |
 |---|---|
-| Security | 14 |
+| Security | 15 |
 | Functional | 13 |
 | UI | 7 |
-| Accessibility | 3 |
-| Operational | 2 |
+| Accessibility | 4 |
+| Operational | 4 |
 | Performance | 2 |
 | Test | 2 |
 | Process | 1 |
@@ -26,13 +26,13 @@
 |---|---|
 | Security audit | 7 |
 | Pen test | 5 |
-| Product owner review | 6 |
+| Product owner review | 8 |
 | Lighthouse | 3 |
 | UAT on phone | 3 |
 | Live smoke test | 2 |
-| Test run | 2 |
+| Test run | 3 |
 | Product owner on phone | 1 |
-| Header check | 1 |
+| Header check | 2 |
 | Responsive audit | 1 |
 | Feature test | 1 |
 | UAT | 1 |
@@ -60,6 +60,7 @@
 | B09 | Sign in showed 'Database not connected' after first deploy | High | Operational | S016 | Live smoke test | Nov 6 |
 | B12 | Portal pages lost their security headers | High | Security | S016 | Header check | Nov 9 |
 | B15 | Job applications admin route replaced the instructor applications route | High | Functional | S038 | Feature test | Nov 10 |
+| B46 | Public pages lost their security headers again | High | Security | S016 | Header check | Nov 25 |
 | B02 | JSON-LD could be broken out of by content containing '</' | Medium | Security | S013 | Pen test | Nov 6 |
 | B03 | Inline scripts forced a weak Content Security Policy | Medium | Security | S049 | Pen test | Nov 6 |
 | B04 | Build config files were publicly downloadable | Medium | Security | S049 | Pen test | Nov 6 |
@@ -81,6 +82,8 @@
 | B36 | A rewritten draft file kept the old publish time | Medium | Functional | S060 | Product owner review | Nov 12 |
 | B39 | Portal cookie banner's Accept all button had no readable label | Medium | Accessibility | S042 | Product owner review | Nov 14 |
 | B42 | Certificate PDF metadata pointed at the wrong object after images were added | Medium | Functional | S069 | Rebrand review | Nov 14 |
+| B47 | A scheduled post was skipped when the CI scheduler did not run | Medium | Operational | S059 | Product owner review | Nov 26 |
+| B49 | Moving logo link's name did not match its visible words | Medium | Accessibility | S070 | Test run | Nov 29 |
 | B05 | Form inputs had no length limits | Low | Security | S004 | Pen test | Nov 6 |
 | B06 | Checkout links were not forced to HTTPS | Low | Security | S031 | Pen test | Nov 6 |
 | B11 | Carousel arrow tests failed because the Help button covered it | Low | Test | S046 | Test run | Nov 7 |
@@ -100,6 +103,7 @@
 | B43 | Site check flagged links to server-rendered routes as broken | Low | Test | S046 | Test run | Nov 13 |
 | B44 | A replaced team photo kept showing the old picture | Low | Functional | S019 | Product owner review | Nov 15 |
 | B45 | Visitor monitoring reported false image errors and inflated load times | Low | Functional | S051 | Product owner review | Nov 20 |
+| B48 | Scheduled job ran on the wrong weekdays | Low | Operational | S084 | Product owner review | Nov 26 |
 
 ## Root cause and prevention
 
@@ -462,3 +466,35 @@
 - **Root cause:** The site's own visitor script recorded every failed image load as a missing file, though images blocked by crawlers, blockers or data saver fire the same event; and it timed pages from navigation start, so pages prerendered on hover counted seconds of background loading, and tabs opened in the background were measured too
 - **Fix:** A failed load is recorded only when a same-origin HEAD request confirms the file is missing; crawlers are skipped by user agent; times count from activationStart; pages that start hidden are not measured
 - **Prevention:** Performance checklist: speed and error numbers from real visitors
+
+### B46 Public pages lost their security headers again
+
+- **Severity / type:** High / Security  (epic E04, story S016)
+- **Found by:** Header check, Nov 25
+- **Root cause:** A second site-wide "/*" header rule, added later for Link and Vary headers, replaced the first one, so public pages stopped sending HSTS, the CSP, X-Frame-Options and the other security headers. The compliance check only looked for header names anywhere in the file, so it passed
+- **Fix:** Link and Vary joined the one "/*" rule; the header generator refuses to write a repeated path; dev builds add their noindex header inside the existing rule
+- **Prevention:** Compliance check fails on a repeated header rule path; the post-deploy check reads headers from live responses
+
+### B47 A scheduled post was skipped when the CI scheduler did not run
+
+- **Severity / type:** Medium / Operational  (epic E09, story S059)
+- **Found by:** Product owner review, Nov 26
+- **Root cause:** Publishing depended on a single CI schedule, which is best effort and skipped the 9:00 run entirely, so the approved post never went live or out to social
+- **Fix:** Publishing moved to the host's own cron, with a visit safety net and the CI schedules kept as backups
+- **Prevention:** Deploy guide: never rely on one scheduler for exact-time jobs; make processing idempotent so every trigger can run safely
+
+### B48 Scheduled job ran on the wrong weekdays
+
+- **Severity / type:** Low / Operational  (epic E09, story S084)
+- **Found by:** Product owner review, Nov 26
+- **Root cause:** The cron line used weekday numbers, but the host counts Sunday as 1, so the Tuesday and Thursday job was set for Monday and Wednesday; the dashboard still showed Monday after switching to day names
+- **Fix:** The trigger fires daily at both possible UTC hours and the job checks the local weekday and hour itself
+- **Prevention:** Deploy guide: let the code decide the day and hour, not the cron line
+
+### B49 Moving logo link's name did not match its visible words
+
+- **Severity / type:** Medium / Accessibility  (epic E02, story S070)
+- **Found by:** Test run, Nov 29
+- **Root cause:** The header link was named with aria-label while its visible words cycled through tagline phrases, so the name and the text on screen differed on every page (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch, serious); the announcement bar and sign in panel also sat outside any landmark
+- **Fix:** The name is visually hidden text inside the link and aria-label is removed; the announcement bar and sign in panel are named regions; axe passes on every page
+- **Prevention:** Accessibility checklist: name changing links with hidden text, not aria-label; name bars outside landmarks as regions

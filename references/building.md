@@ -61,6 +61,12 @@ Ship these with the first deploy:
 
 **Generated share images.** When an article has no photo, render a branded cover from its title with a headless browser (an HTML template saved as a 2:1 screenshot). Cut labels at a word boundary instead of letting them overflow, let authors override the auto-picked text in front matter, and rerun it when the title changes. Bundle the font files the generator uses (with their licence files) instead of loading web fonts, so covers render the same on any machine. Use the cover for link previews and article lists rather than repeating it above the same title on the article page.
 
+**Records added in an admin screen get a page straight away.** When staff can add a course, product or listing without a code change, its public page should not wait for a rebuild or a deploy:
+
+- Serve it from a Function on the same address pattern: try the static file first, and when that is a 404 and the database holds a published record with that slug, draw the page from the same template the build uses (one template module shared by the build and the Function). Built pages win when a slug exists in both.
+- List those records in a second sitemap generated on request (`/sitemap-<type>.xml`, short edge cache, only published rows, skipping slugs already in the built `sitemap.xml`) and add it to `robots.txt` with its own `Sitemap:` line.
+- Give the Function's response the same security headers as static pages (see `stack-cloudflare.md`), and show the new item in the catalogue page from the API, not only from build data.
+
 Write content that can be cited: a clear first sentence per section that answers the heading, real numbers, named authors.
 
 ## Server code rules

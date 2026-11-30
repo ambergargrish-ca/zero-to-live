@@ -32,7 +32,9 @@ Record these in your performance notes so nobody chases them:
 - [ ] No content only conveyed by colour
 - [ ] Motion respects `prefers-reduced-motion`; count-ups and staged reveals are skipped, and the final value is already in the HTML
 - [ ] Anything that moves, scrolls or cycles on its own for more than 5 seconds (rotating taglines, carousels, tickers) stops by itself or has a pause control (WCAG 2.2.2). The simplest fix is one round, then rest on the default state. Also pause it on hover, keyboard focus and hidden tabs
-- [ ] Animated text that replaces an image keeps the accessible name on the link and hides the moving part with `aria-hidden="true"`
+- [ ] Animated text that replaces an image keeps the accessible name on the link and hides the moving part with `aria-hidden="true"`. Give the name as visually hidden text inside the link (`<span class="sr-only">Home</span>`), not `aria-label`: when the visible words change, a label that differs from what is on screen fails WCAG 2.5.3 Label in Name (axe: `label-content-name-mismatch`, serious) and breaks voice control
+- [ ] Bars and panels that sit outside the landmarks (an announcement bar, a slide-in sign in panel) are named regions: `role="region"` with an `aria-label`, so axe's "all content in landmarks" rule passes and screen reader users can jump to them
+- [ ] Toasts and other messages that close on a timer pause while hovered or focused (WCAG 2.2.1), so a slow reader or a keyboard user can finish reading or reach the action
 - [ ] A count of new messages is in the button's accessible name, not only in a visual badge, and sound is never the only signal
 - [ ] Shared components (cookie banner, chat) are contrast checked on every surface that loads them, since the app's own button styles can override the public site's
 - [ ] Custom controls (quiz options, tabs, toggle buttons, a dialog's close button, checklist boxes) each get a `:focus-visible` style; toggles set `aria-pressed` or `aria-selected`, and text revealed by a click lands in an `aria-live` region

@@ -40,7 +40,13 @@ Once real users and real money are involved, add a standing dev environment:
 
 ```bash
 if [ -n "${CF_PAGES_BRANCH:-}" ] && [ "$CF_PAGES_BRANCH" != "$PRODUCTION_BRANCH" ]; then
-  printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
+  # Add the header inside the existing "/*" rule. Appending a second "/*" rule replaces the first one
+  # on Cloudflare Pages and drops every security header in it (HSTS, CSP, X-Frame-Options).
+  if grep -qx '/\*' dist/_headers; then
+    sed -i '0,/^\/\*$/s//\/*\n  X-Robots-Tag: noindex, nofollow/' dist/_headers
+  else
+    printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
+  fi
   printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
   rm -f dist/sitemap.xml dist/llms.txt
 fi
@@ -120,6 +126,11 @@ GitHub Actions `schedule` runs often start several minutes late, and cron is in 
 - Skip the wait on manual runs (`workflow_dispatch`) so you can test it.
 - Give the workflow `permissions: {}` and a `timeout-minutes` when it only calls your own endpoint.
 - Keep a slower fallback (an hourly job) that picks up anything the exact-time run missed.
+- Do not rely on one scheduler. GitHub's `schedule` is best effort and can skip a run entirely, not only start late; in the case study it skipped the 9:00 publishing run, so the approved post never went live or out to social. Run the exact-time job from the host's own cron (a Cloudflare Worker with a Cron Trigger, for one) and keep the CI schedule as a backup.
+- Let the code decide the day and hour, not the cron line. Cron dialects number weekdays differently (Cloudflare counts Sunday as 1, so `2,4` ran on Monday and Wednesday, and its dashboard still showed Monday for day names). Fire daily at both UTC hours that can be the local target (`0 13,14 * * *`) and have the job read the local weekday and hour with `Intl.DateTimeFormat` and `timeZone`, then exit unless it is the right slot.
+- Count cron triggers against the account, not the project. Free plans cap them per account (Cloudflare Workers Free: 5, shared by every Worker), so use one trigger and branch in code.
+- Add a safety net that needs no scheduler: on any request, at most once every few minutes per instance, check for an item whose time has passed and process it in the background (`ctx.waitUntil`), so the visitor's page is never slowed. Make processing idempotent so the cron, the backup and the safety net can never publish twice.
+- When a downstream step fails (a share turned down by a social network), email the admins with the platform's reason and a link to retry. A failure saved only on the record is a failure nobody sees.
 - Have the endpoint return what each step of the job did (items published, the next one due, and the error message rather than a bare `error: true`), and print that response in the workflow log, so a run that did nothing can be traced without opening the database.
 
 ## Hand-over runbook
