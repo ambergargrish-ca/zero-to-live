@@ -8,9 +8,9 @@ The platform went from a static launch site to a full learning and careers platf
 |---|---|
 | Epics | 14 |
 | Features | 25 |
-| User stories | 84 |
-| Sub-tasks | 250 |
-| Bugs found and fixed | 49 |
+| User stories | 87 |
+| Sub-tasks | 260 |
+| Bugs found and fixed | 51 |
 | Automated checks passing before release | 1,298 |
 
 ## Files
@@ -53,6 +53,9 @@ Each story has acceptance criteria written as checks, so "done" means the criter
 | Nov 26 | Posts publish on time from the host's own cron with a visit safety net, admins emailed when a share is turned down | E09 |
 | Nov 28 | New courses added in the admin go live with a page and sitemap entry without a rebuild, grouped admin sections, staff how-to guides by role with a coverage check | E06, E09 |
 | Nov 29 | Moving logo link named by its hidden text (WCAG 2.5.3), announcement bar and sign in panel named as regions | E02 |
+| Dec 1 | Admin on phones shows which sections have something waiting, blog diagrams and figures fit phones, every draft checked at six widths before commit | E06, E09 |
+| Dec 3 | Portal home screen app starts below a solid iPhone status bar | E02 |
+| Dec 5 | Help chatbot treats visitor text as questions, makes no promises and stays on topic | E09 |
 
 ## How the work was run
 

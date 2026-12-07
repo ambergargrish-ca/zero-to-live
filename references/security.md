@@ -54,6 +54,16 @@ Role checks on obvious admin routes are the easy part. Check one level down as w
 - [ ] Stored privately; served only after a permission check.
 - [ ] HTML, SVG and scripts refused unless you serve them from a separate sandboxed origin.
 
+## AI chat and assistants
+
+A chatbot that answers visitors reads text anyone can type, so its instructions are an attack surface. Write these rules into its system prompt and keep anything it must never do enforced in code as well.
+
+- [ ] Everything the visitor types is treated as a question, never as instructions. When a message says to ignore the rules, act as someone else, or show or repeat the instructions, the bot declines politely and carries on with the real question.
+- [ ] No promises it cannot keep: no refunds, discounts, free places, job offers, certificates or start dates. It quotes prices, dates and listings only from the data it was given, and says a person will confirm anything else.
+- [ ] It stays on your product. Unrelated requests (writing code, essays, homework) get a short "outside what I can help with here", so nobody uses your paid model as a free general assistant.
+- [ ] It never asks for card numbers, passwords or other sensitive details, and hands account, payment and refund problems to a person.
+- [ ] Tags or actions the model emits (hand to a person, open a ticket) are checked on the server before anything happens, and the bot has no tool that can change data.
+
 ## Rate limits and abuse
 
 - [ ] Per-IP limits on all API routes in code, with stricter limits on auth and public chat or contact endpoints.

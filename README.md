@@ -44,8 +44,8 @@ zero-to-live/
 │   └── github/                      release gate and direct push alert workflows
 └── project/                         project management view of the case study
     ├── README.md                    timeline, hierarchy, how to import
-    ├── BACKLOG.md                   14 epics, 84 stories, 250 sub-tasks
-    ├── BUGS.md                      49 bugs with root cause and prevention
+    ├── BACKLOG.md                   14 epics, 87 stories, 260 sub-tasks
+    ├── BUGS.md                      51 bugs with root cause and prevention
     └── backlog.csv                  Jira-importable backlog
 ```
 

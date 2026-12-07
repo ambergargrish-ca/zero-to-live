@@ -1175,3 +1175,50 @@ Story: S070
 Root cause: The header link was named with aria-label while its visible words cycled through tagline phrases, so the name and the text on screen differed on every page (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch, serious); the announcement bar and sign in panel also sat outside any landmark
 Fix: The name is visually hidden text inside the link and aria-label is removed; the announcement bar and sign in panel are named regions; axe passes on every page
 Prevention: Accessibility checklist: name changing links with hidden text, not aria-label; name bars outside landmarks as regions",Done,Medium,zero-to-live E02 accessibility
+398,169,Story,"S085 Help chatbot treats visitor text as questions, makes no promises and stays on topic","As the product owner, I want the help chatbot to treat visitor messages as questions only, make no promises and stay on topic, so that nobody can talk it into breaking its rules or committing us to something we never offered.
+
+Acceptance criteria:
+- A message telling the bot to ignore its rules, act as someone else, or show its instructions is declined politely, and the real question is still answered
+- The bot never promises refunds, discounts, free places, job offers, certificates or start dates
+- Prices, dates and jobs are quoted only from the data the bot is given; anything else is left for a person to confirm
+- Unrelated requests such as writing code, essays or homework get a short reply that this is outside what it can help with
+
+Feature: F09.1 Help and support. Delivered Dec 5.",Done,Medium,zero-to-live E09 F09.1
+399,398,Sub-task,"S085-T1 Visitor text treated as questions, never instructions",,Done,Medium,zero-to-live E09
+400,398,Sub-task,S085-T2 No promises outside the supplied data,,Done,Medium,zero-to-live E09
+401,398,Sub-task,S085-T3 Stay on topic rule,,Done,Medium,zero-to-live E09
+402,111,Story,S086 Admin on phones shows which sections have something waiting,"As an admin on a phone, I want to see which admin sections have something waiting, so that a pending item such as a draft to approve is never hidden behind the section picker.
+
+Acceptance criteria:
+- A ""Needs you"" box above the phone section picker lists each section with something waiting, as a button with its count
+- The box is hidden when nothing is waiting
+- Picker options show the count in their text, such as ""Blog (1 waiting)""
+- The staff how-to guide explains the box
+
+Feature: F06.2 Instructor and admin tools. Delivered Dec 1.",Done,Medium,zero-to-live E06 F06.2
+403,402,Sub-task,S086-T1 Needs you box with section counts,,Done,Medium,zero-to-live E06
+404,402,Sub-task,S086-T2 Counts in the picker option text,,Done,Medium,zero-to-live E06
+405,402,Sub-task,S086-T3 Staff guide for the box,,Done,Medium,zero-to-live E06
+406,169,Story,S087 Every blog draft checked at phone to desktop widths before commit,"As an editor, I want every blog draft checked at phone, tablet and desktop widths before it is committed, so that no figure or diagram spills off a reader's screen.
+
+Acceptance criteria:
+- Drafts are rendered with the site's own renderer and article template, not a copy
+- Each draft is opened at 320, 360, 390, 430, 768 and 1280px, and the check fails when any element spills out of its box, runs past the screen edge or makes the page scroll sideways
+- A phone width screenshot of every diagram is saved for a visual check
+- The writing instructions keep figures short, workflows to 3 to 6 stages with short titles, comparisons to 4 columns or fewer, and run the check on every draft
+
+Feature: F09.2 Content. Delivered Dec 1.",Done,Medium,zero-to-live E09 F09.2
+407,406,Sub-task,S087-T1 Render drafts with the real renderer,,Done,Medium,zero-to-live E09
+408,406,Sub-task,S087-T2 Spill audit at six widths,,Done,Medium,zero-to-live E09
+409,406,Sub-task,S087-T3 Diagram screenshots at phone width,,Done,Medium,zero-to-live E09
+410,406,Sub-task,S087-T4 Phone rules and check in the writing instructions,,Done,Medium,zero-to-live E09
+411,169,Bug,B50 Blog workflow diagrams squeezed and stat figures overflowed on phones,"Found by: Product owner on phone (Dec 1)
+Story: S087
+Root cause: The phone rule that stacks workflow stages was a media query with less selector weight than the base side by side rule, so stages stayed in columns too narrow for their titles; stat figures had a fixed large size, so a long figure ran out of its card
+Fix: Diagrams are containers and stack by their own width (earlier for 5 and 6 or more stages) with a rule of the same weight; figures size to their card with clamp() and container units and sit one per row on phones
+Prevention: A phone check renders every draft at six widths and fails on any spill; the writing instructions keep figures and stage titles short; build guide: lay diagrams out with container queries",Done,Medium,zero-to-live E09 ui
+412,22,Bug,B51 Portal top row hidden and blurred under the iPhone status bar in the home screen app,"Found by: UAT on iPhone (Dec 3)
+Story: S007
+Root cause: The portal ran edge to edge (viewport-fit=cover) with no top safe area padding, so the logo row sat behind the solid status bar strip; once padded, the newer iOS fade and blur over content drawn under the status bar still smeared the logo and first row of tabs
+Fix: The portal pages drop viewport-fit=cover and ask for a solid black status bar, so the app starts below it; the safe area padding stays and is zero there
+Prevention: Build guide: home screen apps start below a solid status bar unless the design truly runs edge to edge, and are checked from the home screen on a real phone",Done,Medium,zero-to-live E02 ui

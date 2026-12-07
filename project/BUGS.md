@@ -1,20 +1,20 @@
 # Bug log
 
-49 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
+51 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
 
 ## Summary
 
 | Severity | Count |
 |---|---|
 | High | 6 |
-| Medium | 23 |
+| Medium | 25 |
 | Low | 20 |
 
 | Type | Count |
 |---|---|
 | Security | 15 |
 | Functional | 13 |
-| UI | 7 |
+| UI | 9 |
 | Accessibility | 4 |
 | Operational | 4 |
 | Performance | 2 |
@@ -31,12 +31,12 @@
 | UAT on phone | 3 |
 | Live smoke test | 2 |
 | Test run | 3 |
-| Product owner on phone | 1 |
+| Product owner on phone | 2 |
 | Header check | 2 |
 | Responsive audit | 1 |
 | Feature test | 1 |
 | UAT | 1 |
-| UAT on iPhone | 1 |
+| UAT on iPhone | 2 |
 | Product owner sign-up test | 1 |
 | Product owner | 1 |
 | Audit | 1 |
@@ -84,6 +84,8 @@
 | B42 | Certificate PDF metadata pointed at the wrong object after images were added | Medium | Functional | S069 | Rebrand review | Nov 14 |
 | B47 | A scheduled post was skipped when the CI scheduler did not run | Medium | Operational | S059 | Product owner review | Nov 26 |
 | B49 | Moving logo link's name did not match its visible words | Medium | Accessibility | S070 | Test run | Nov 29 |
+| B50 | Blog workflow diagrams squeezed and stat figures overflowed on phones | Medium | UI | S087 | Product owner on phone | Dec 1 |
+| B51 | Portal top row hidden and blurred under the iPhone status bar in the home screen app | Medium | UI | S007 | UAT on iPhone | Dec 3 |
 | B05 | Form inputs had no length limits | Low | Security | S004 | Pen test | Nov 6 |
 | B06 | Checkout links were not forced to HTTPS | Low | Security | S031 | Pen test | Nov 6 |
 | B11 | Carousel arrow tests failed because the Help button covered it | Low | Test | S046 | Test run | Nov 7 |
@@ -498,3 +500,19 @@
 - **Root cause:** The header link was named with aria-label while its visible words cycled through tagline phrases, so the name and the text on screen differed on every page (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch, serious); the announcement bar and sign in panel also sat outside any landmark
 - **Fix:** The name is visually hidden text inside the link and aria-label is removed; the announcement bar and sign in panel are named regions; axe passes on every page
 - **Prevention:** Accessibility checklist: name changing links with hidden text, not aria-label; name bars outside landmarks as regions
+
+### B50 Blog workflow diagrams squeezed and stat figures overflowed on phones
+
+- **Severity / type:** Medium / UI  (epic E09, story S087)
+- **Found by:** Product owner on phone, Dec 1
+- **Root cause:** The phone rule that stacks workflow stages was a media query with less selector weight than the base side by side rule, so stages stayed in columns too narrow for their titles; stat figures had a fixed large size, so a long figure ran out of its card
+- **Fix:** Diagrams are containers and stack by their own width (earlier for 5 and 6 or more stages) with a rule of the same weight; figures size to their card with clamp() and container units and sit one per row on phones
+- **Prevention:** A phone check renders every draft at six widths and fails on any spill; the writing instructions keep figures and stage titles short; build guide: lay diagrams out with container queries
+
+### B51 Portal top row hidden and blurred under the iPhone status bar in the home screen app
+
+- **Severity / type:** Medium / UI  (epic E02, story S007)
+- **Found by:** UAT on iPhone, Dec 3
+- **Root cause:** The portal ran edge to edge (viewport-fit=cover) with no top safe area padding, so the logo row sat behind the solid status bar strip; once padded, the newer iOS fade and blur over content drawn under the status bar still smeared the logo and first row of tabs
+- **Fix:** The portal pages drop viewport-fit=cover and ask for a solid black status bar, so the app starts below it; the safe area padding stays and is zero there
+- **Prevention:** Build guide: home screen apps start below a solid status bar unless the design truly runs edge to edge, and are checked from the home screen on a real phone

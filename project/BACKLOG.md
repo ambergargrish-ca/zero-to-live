@@ -1,6 +1,6 @@
 # Backlog
 
-14 epics, 25 features, 84 user stories, 250 sub-tasks and 49 bugs. All items are **Done**.
+14 epics, 25 features, 87 user stories, 260 sub-tasks and 51 bugs. All items are **Done**.
 Bugs are listed under the story where they were found and in full in [BUGS.md](BUGS.md).
 
 ## Epics
@@ -8,14 +8,14 @@ Bugs are listed under the story where they were found and in full in [BUGS.md](B
 | Epic | Goal | Features | Stories | Bugs | Delivered |
 |---|---|---|---|---|---|
 | [E01 Launch site](#e01-launch-site) | Ship a fast, credible public site so visitors can find courses and register interest. | 2 | 5 | 2 | Nov 5 to 6 |
-| [E02 Brand and design system](#e02-brand-and-design-system) | A consistent, accessible visual identity across site, portal and email. | 2 | 7 | 4 | Nov 6 to 29 |
+| [E02 Brand and design system](#e02-brand-and-design-system) | A consistent, accessible visual identity across site, portal and email. | 2 | 7 | 5 | Nov 6 to Dec 3 |
 | [E03 SEO and AI-engine readiness](#e03-seo-and-ai-engine-readiness) | Be found and cited by search engines and AI assistants. | 2 | 7 | 2 | Nov 6 to 12 |
 | [E04 Hosting, CI and deploys](#e04-hosting-ci-and-deploys) | Free, reliable hosting with controlled, countable releases. | 3 | 8 | 6 | Nov 6 to 25 |
 | [E05 Accounts and access](#e05-accounts-and-access) | Safe sign in with the right access for every role. | 2 | 9 | 7 | Nov 6 to 12 |
-| [E06 Learning platform](#e06-learning-platform) | Everything a learner and instructor need to run a live course. | 2 | 7 | 3 | Nov 6 to 28 |
+| [E06 Learning platform](#e06-learning-platform) | Everything a learner and instructor need to run a live course. | 2 | 8 | 3 | Nov 6 to Dec 1 |
 | [E07 Commerce](#e07-commerce) | Take payment safely and fairly, in the buyer's currency. | 2 | 4 | 3 | Nov 6 to 11 |
 | [E08 Careers marketplace](#e08-careers-marketplace) | Connect learners and employers with real Canadian AI and tech jobs. | 2 | 4 | 2 | Nov 7 to 10 |
-| [E09 Support and engagement](#e09-support-and-engagement) | Help visitors fast and keep them coming back. | 2 | 16 | 8 | Nov 7 to 28 |
+| [E09 Support and engagement](#e09-support-and-engagement) | Help visitors fast and keep them coming back. | 2 | 18 | 9 | Nov 7 to Dec 5 |
 | [E10 Privacy and compliance](#e10-privacy-and-compliance) | Collect only what we need, keep it only as long as stated, and prove it. | 2 | 5 | 1 | Nov 10 to 14 |
 | [E11 Quality engineering](#e11-quality-engineering) | Know the product works before anyone else finds out it doesn't. | 1 | 3 | 4 | Nov 6 to 13 |
 | [E12 Security](#e12-security) | Find and fix weaknesses before attackers do. | 1 | 2 | 3 | Nov 6 to 11 |
@@ -116,7 +116,7 @@ As a university partner, I want an enquiry page so that I can start a partnershi
 ## E02 Brand and design system
 
 **Goal:** A consistent, accessible visual identity across site, portal and email.  
-**Delivered:** Nov 6 to 29
+**Delivered:** Nov 6 to Dec 3
 
 ### F02.1 Design tokens and identity
 
@@ -148,6 +148,10 @@ As a signed-in user, I want the portal in the same dark theme as the site so tha
 
 - [x] S007-T1 Port tokens into the portal
 - [x] S007-T2 Check contrast in both themes
+
+**Bugs found**
+
+- B51 (Medium, UI): Portal top row hidden and blurred under the iPhone status bar in the home screen app
 
 #### S008  ·  Done  ·  Nov 10
 
@@ -695,7 +699,7 @@ As an admin, I want an email alert on every change to staff access and every MFA
 ## E06 Learning platform
 
 **Goal:** Everything a learner and instructor need to run a live course.  
-**Delivered:** Nov 6 to 28
+**Delivered:** Nov 6 to Dec 1
 
 ### F06.1 Learner experience
 
@@ -826,6 +830,23 @@ As an admin, I want the admin sections grouped by area, so that I can find the o
 - [x] S082-T2 Desktop sidebar
 - [x] S082-T3 Phone group picker and section row
 - [x] S082-T4 Toasts pause on hover and focus
+
+#### S086  ·  Done  ·  Dec 1
+
+As an admin on a phone, I want to see which admin sections have something waiting, so that a pending item such as a draft to approve is never hidden behind the section picker.
+
+**Acceptance criteria**
+
+- [x] A "Needs you" box above the phone section picker lists each section with something waiting, as a button with its count
+- [x] The box is hidden when nothing is waiting
+- [x] Picker options show the count in their text, such as "Blog (1 waiting)"
+- [x] The staff how-to guide explains the box
+
+**Sub-tasks**
+
+- [x] S086-T1 Needs you box with section counts
+- [x] S086-T2 Counts in the picker option text
+- [x] S086-T3 Staff guide for the box
 
 ## E07 Commerce
 
@@ -988,7 +1009,7 @@ As an employer, I want Easy Apply and an applicant tracker so that I can manage 
 ## E09 Support and engagement
 
 **Goal:** Help visitors fast and keep them coming back.  
-**Delivered:** Nov 7 to 28
+**Delivered:** Nov 7 to Dec 5
 
 ### F09.1 Help and support
 
@@ -1080,6 +1101,23 @@ As a staff member, I want the help assistant to give me how-to guides for my rol
 - [x] S083-T3 Generated staff guide document
 - [x] S083-T4 Coverage check in the quick tier
 - [x] S083-T5 Project rule for agents
+
+#### S085  ·  Done  ·  Dec 5
+
+As the product owner, I want the help chatbot to treat visitor messages as questions only, make no promises and stay on topic, so that nobody can talk it into breaking its rules or committing us to something we never offered.
+
+**Acceptance criteria**
+
+- [x] A message telling the bot to ignore its rules, act as someone else, or show its instructions is declined politely, and the real question is still answered
+- [x] The bot never promises refunds, discounts, free places, job offers, certificates or start dates
+- [x] Prices, dates and jobs are quoted only from the data the bot is given; anything else is left for a person to confirm
+- [x] Unrelated requests such as writing code, essays or homework get a short reply that this is outside what it can help with
+
+**Sub-tasks**
+
+- [x] S085-T1 Visitor text treated as questions, never instructions
+- [x] S085-T2 No promises outside the supplied data
+- [x] S085-T3 Stay on topic rule
 
 ### F09.2 Content
 
@@ -1295,6 +1333,28 @@ As the product owner, I want approved posts to publish on time even when the CI 
 **Bugs found**
 
 - B48 (Low, Operational): Scheduled job ran on the wrong weekdays
+
+#### S087  ·  Done  ·  Dec 1
+
+As an editor, I want every blog draft checked at phone, tablet and desktop widths before it is committed, so that no figure or diagram spills off a reader's screen.
+
+**Acceptance criteria**
+
+- [x] Drafts are rendered with the site's own renderer and article template, not a copy
+- [x] Each draft is opened at 320, 360, 390, 430, 768 and 1280px, and the check fails when any element spills out of its box, runs past the screen edge or makes the page scroll sideways
+- [x] A phone width screenshot of every diagram is saved for a visual check
+- [x] The writing instructions keep figures short, workflows to 3 to 6 stages with short titles, comparisons to 4 columns or fewer, and run the check on every draft
+
+**Sub-tasks**
+
+- [x] S087-T1 Render drafts with the real renderer
+- [x] S087-T2 Spill audit at six widths
+- [x] S087-T3 Diagram screenshots at phone width
+- [x] S087-T4 Phone rules and check in the writing instructions
+
+**Bugs found**
+
+- B50 (Medium, UI): Blog workflow diagrams squeezed and stat figures overflowed on phones
 
 ## E10 Privacy and compliance
 
