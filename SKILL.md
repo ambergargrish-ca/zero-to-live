@@ -58,6 +58,25 @@ Run `scripts/post_deploy_check.py --wait --rollback`: it waits until the new bui
 9. **Every deploy can be undone in one step.** Know the rollback path before you push, and let the post-deploy check use it.
 10. **Never ship a debug flag.** Development-only bindings (free checkout, disabled limits, disabled MFA) must be honoured only when a dev-mode flag is set, and that flag must never exist in production.
 
+## Done means (check every line before handing anything over)
+
+- [ ] Plan written: who it is for, each page and its one job, what data is stored and why, which outside services get data, and what "done" means for this site
+- [ ] Quick checks pass for this change; the full suite passed before the deploy batch
+- [ ] Every API route authorizes the specific record and validates every input; no secrets in the repo
+- [ ] Privacy policy reviewed if a new table, outside service or cookie was added
+- [ ] Lighthouse Accessibility is 100
+- [ ] Builds left this month stated before deploying, and the rollback path is known
+- [ ] Post-deploy health check passed
+- [ ] No debug or dev-mode flag can be honoured in production
+
+## First run: learn how this project works
+
+Before the first build in a project, ask the user four short questions, one at a time: who it is for, what they already use (stack, brand, design system), what has gone wrong before, and one past example they consider good. Save the answers, with a link to that example, in `docs/zero-to-live-notes.md` in their project. On every later run, read that file before anything else.
+
+## When the output is wrong: fix the skill, not the chat
+
+When the user corrects a result, do not only patch that one result. Add a dated line to `docs/zero-to-live-notes.md` (`- YYYY-MM-DD: what was wrong -> what to do instead`) and follow it on every future run. For that project, the notes win where they disagree with this file. If the lesson applies to every project, open an issue or pull request on this repo so the skill itself improves.
+
 ## Scripts
 
 | Script | Purpose |
