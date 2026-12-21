@@ -1,19 +1,19 @@
 # Bug log
 
-51 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
+52 bugs found during the build, all fixed. Each one records the root cause and what now stops it coming back.
 
 ## Summary
 
 | Severity | Count |
 |---|---|
 | High | 6 |
-| Medium | 25 |
+| Medium | 26 |
 | Low | 20 |
 
 | Type | Count |
 |---|---|
 | Security | 15 |
-| Functional | 13 |
+| Functional | 14 |
 | UI | 9 |
 | Accessibility | 4 |
 | Operational | 4 |
@@ -45,7 +45,7 @@
 | Search Console | 1 |
 | Release check | 1 |
 | Integration setup | 1 |
-| Admin use | 1 |
+| Admin use | 2 |
 | Design review | 1 |
 | Rebrand review | 1 |
 
@@ -86,6 +86,7 @@
 | B49 | Moving logo link's name did not match its visible words | Medium | Accessibility | S070 | Test run | Nov 29 |
 | B50 | Blog workflow diagrams squeezed and stat figures overflowed on phones | Medium | UI | S087 | Product owner on phone | Dec 1 |
 | B51 | Portal top row hidden and blurred under the iPhone status bar in the home screen app | Medium | UI | S007 | UAT on iPhone | Dec 3 |
+| B52 | Admin user list failed after a release | Medium | Functional | S088 | Admin use | Dec 16 |
 | B05 | Form inputs had no length limits | Low | Security | S004 | Pen test | Nov 6 |
 | B06 | Checkout links were not forced to HTTPS | Low | Security | S031 | Pen test | Nov 6 |
 | B11 | Carousel arrow tests failed because the Help button covered it | Low | Test | S046 | Test run | Nov 7 |
@@ -516,3 +517,11 @@
 - **Root cause:** The portal ran edge to edge (viewport-fit=cover) with no top safe area padding, so the logo row sat behind the solid status bar strip; once padded, the newer iOS fade and blur over content drawn under the status bar still smeared the logo and first row of tabs
 - **Fix:** The portal pages drop viewport-fit=cover and ask for a solid black status bar, so the app starts below it; the safe area padding stays and is zero there
 - **Prevention:** Build guide: home screen apps start below a solid status bar unless the design truly runs edge to edge, and are checked from the home screen on a real phone
+
+### B52 Admin user list failed after a release
+
+- **Severity / type:** Medium / Functional  (epic E05, story S088)
+- **Found by:** Admin use, Dec 16
+- **Root cause:** A comma was left out between two columns when a query was extended, so the database refused it and the page showed an error; the checks before release only confirmed that the JavaScript parsed, and to JavaScript the SQL is just text
+- **Fix:** Comma added, and the query run with every filter option against a local SQLite database built from the real migrations
+- **Prevention:** Testing guide: a changed query runs against a database built from the real migrations before release, once for each filter option

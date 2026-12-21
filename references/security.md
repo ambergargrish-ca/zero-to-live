@@ -7,7 +7,7 @@ Work through the relevant sections for every change to auth, roles, data access,
 - [ ] The browser calls only your API; it never holds database credentials.
 - [ ] Every route declares who may call it and is checked on the server for every request.
 - [ ] Every input is validated: type, length, allowed values, URL scheme (`https:` only for links you will render).
-- [ ] Every SQL value is a bound parameter. Table and column names never come from a request.
+- [ ] Every SQL value is a bound parameter. Table and column names never come from a request. A filter or sort option only picks a fixed piece of SQL from a list on the server, and an unknown value adds nothing.
 - [ ] There is no route that runs arbitrary SQL or changes schema.
 - [ ] State-changing requests require JSON and a matching `Origin` header (CSRF).
 - [ ] Server code, schema, config and tests are not in the published output.

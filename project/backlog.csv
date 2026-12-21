@@ -1222,3 +1222,22 @@ Story: S007
 Root cause: The portal ran edge to edge (viewport-fit=cover) with no top safe area padding, so the logo row sat behind the solid status bar strip; once padded, the newer iOS fade and blur over content drawn under the status bar still smeared the logo and first row of tabs
 Fix: The portal pages drop viewport-fit=cover and ask for a solid black status bar, so the app starts below it; the safe area padding stays and is zero there
 Prevention: Build guide: home screen apps start below a solid status bar unless the design truly runs edge to edge, and are checked from the home screen on a real phone",Done,Medium,zero-to-live E02 ui
+413,85,Story,S088 User list shows what each person does on the site,"As an admin, I want tags in the user list that show what each person does on the site, so that I can tell learners, job seekers and employers apart without opening other screens.
+
+Acceptance criteria:
+- The default role reads Member, because everyone starts with it and it says nothing about what they do
+- Tags under each name come from real activity (an active course, a job seeker profile, an employer account) and a person can have several or none
+- Access that comes from another record, such as an employer account, is shown with its status and links to where it is managed
+- A Show menu lists one group at a time and works together with the search box; its values come from a fixed list on the server
+- The staff how-to guide explains the tags and the menu
+
+Feature: F05.2 Roles and permissions. Delivered Dec 16.",Done,Medium,zero-to-live E05 F05.2
+414,413,Sub-task,S088-T1 Activity tags from related records,,Done,Medium,zero-to-live E05
+415,413,Sub-task,S088-T2 Show filter with a fixed list of options,,Done,Medium,zero-to-live E05
+416,413,Sub-task,S088-T3 Member label for the default role,,Done,Medium,zero-to-live E05
+417,413,Sub-task,S088-T4 Staff guide for tags and filter,,Done,Medium,zero-to-live E05
+418,85,Bug,B52 Admin user list failed after a release,"Found by: Admin use (Dec 16)
+Story: S088
+Root cause: A comma was left out between two columns when a query was extended, so the database refused it and the page showed an error; the checks before release only confirmed that the JavaScript parsed, and to JavaScript the SQL is just text
+Fix: Comma added, and the query run with every filter option against a local SQLite database built from the real migrations
+Prevention: Testing guide: a changed query runs against a database built from the real migrations before release, once for each filter option",Done,Medium,zero-to-live E05 functional

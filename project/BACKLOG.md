@@ -1,6 +1,6 @@
 # Backlog
 
-14 epics, 25 features, 87 user stories, 260 sub-tasks and 51 bugs. All items are **Done**.
+14 epics, 25 features, 88 user stories, 264 sub-tasks and 52 bugs. All items are **Done**.
 Bugs are listed under the story where they were found and in full in [BUGS.md](BUGS.md).
 
 ## Epics
@@ -11,7 +11,7 @@ Bugs are listed under the story where they were found and in full in [BUGS.md](B
 | [E02 Brand and design system](#e02-brand-and-design-system) | A consistent, accessible visual identity across site, portal and email. | 2 | 7 | 5 | Nov 6 to Dec 3 |
 | [E03 SEO and AI-engine readiness](#e03-seo-and-ai-engine-readiness) | Be found and cited by search engines and AI assistants. | 2 | 7 | 2 | Nov 6 to 12 |
 | [E04 Hosting, CI and deploys](#e04-hosting-ci-and-deploys) | Free, reliable hosting with controlled, countable releases. | 3 | 8 | 6 | Nov 6 to 25 |
-| [E05 Accounts and access](#e05-accounts-and-access) | Safe sign in with the right access for every role. | 2 | 9 | 7 | Nov 6 to 12 |
+| [E05 Accounts and access](#e05-accounts-and-access) | Safe sign in with the right access for every role. | 2 | 10 | 8 | Nov 6 to Dec 16 |
 | [E06 Learning platform](#e06-learning-platform) | Everything a learner and instructor need to run a live course. | 2 | 8 | 3 | Nov 6 to Dec 1 |
 | [E07 Commerce](#e07-commerce) | Take payment safely and fairly, in the buyer's currency. | 2 | 4 | 3 | Nov 6 to 11 |
 | [E08 Careers marketplace](#e08-careers-marketplace) | Connect learners and employers with real Canadian AI and tech jobs. | 2 | 4 | 2 | Nov 7 to 10 |
@@ -525,7 +525,7 @@ As the product owner, I want the release gate to stop a release only when a chan
 ## E05 Accounts and access
 
 **Goal:** Safe sign in with the right access for every role.  
-**Delivered:** Nov 6 to 12
+**Delivered:** Nov 6 to Dec 16
 
 ### F05.1 Sign up and sign in
 
@@ -695,6 +695,29 @@ As an admin, I want an email alert on every change to staff access and every MFA
 - [x] S074-T1 Alert on privileged role changes
 - [x] S074-T2 Alert on MFA resets
 - [x] S074-T3 End sessions when access goes down
+
+#### S088  ·  Done  ·  Dec 16
+
+As an admin, I want tags in the user list that show what each person does on the site, so that I can tell learners, job seekers and employers apart without opening other screens.
+
+**Acceptance criteria**
+
+- [x] The default role reads Member, because everyone starts with it and it says nothing about what they do
+- [x] Tags under each name come from real activity (an active course, a job seeker profile, an employer account) and a person can have several or none
+- [x] Access that comes from another record, such as an employer account, is shown with its status and links to where it is managed
+- [x] A Show menu lists one group at a time and works together with the search box; its values come from a fixed list on the server
+- [x] The staff how-to guide explains the tags and the menu
+
+**Sub-tasks**
+
+- [x] S088-T1 Activity tags from related records
+- [x] S088-T2 Show filter with a fixed list of options
+- [x] S088-T3 Member label for the default role
+- [x] S088-T4 Staff guide for tags and filter
+
+**Bugs found**
+
+- B52 (Medium, Functional): Admin user list failed after a release
 
 ## E06 Learning platform
 

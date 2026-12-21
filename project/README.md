@@ -8,9 +8,9 @@ The platform went from a static launch site to a full learning and careers platf
 |---|---|
 | Epics | 14 |
 | Features | 25 |
-| User stories | 87 |
-| Sub-tasks | 260 |
-| Bugs found and fixed | 51 |
+| User stories | 88 |
+| Sub-tasks | 264 |
+| Bugs found and fixed | 52 |
 | Automated checks passing before release | 1,298 |
 
 ## Files
@@ -56,6 +56,7 @@ Each story has acceptance criteria written as checks, so "done" means the criter
 | Dec 1 | Admin on phones shows which sections have something waiting, blog diagrams and figures fit phones, every draft checked at six widths before commit | E06, E09 |
 | Dec 3 | Portal home screen app starts below a solid iPhone status bar | E02 |
 | Dec 5 | Help chatbot treats visitor text as questions, makes no promises and stays on topic | E09 |
+| Dec 16 | Admin user list shows what each person does on the site, with a filter by group | E05 |
 
 ## How the work was run
 
